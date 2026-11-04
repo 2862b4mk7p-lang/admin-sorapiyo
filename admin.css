@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap');
+
 /* Sorapiyo admin — 404ページと統一した淡い水色デザイン */
 :root {
   color-scheme: light;
@@ -76,39 +78,59 @@ textarea.code {
 }
 .row { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: .78rem; color: #91aeba; }
 
-/* ボタン */
+/* ボタン：404ページと同じ形・余白・ホバー/クリックアニメーション */
 button, .btn, .filebtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 42px;
-  padding: 11px 19px;
+  min-height: 0;
+  padding: 12px 17px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 11px;
   color: #fff;
   background: linear-gradient(135deg,#73d2f1,#55b8e1);
-  box-shadow: 0 5px 15px rgba(77,182,220,.16);
-  font-size: .88rem;
-  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(77,182,220,.2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
   text-decoration: none;
   cursor: pointer;
-  transition: transform .18s, filter .18s, box-shadow .18s;
+  transition: .2s;
+  -webkit-tap-highlight-color: transparent;
 }
-button:hover, .btn:hover, .filebtn:hover { filter: brightness(1.035); transform: translateY(-2px); box-shadow: 0 8px 19px rgba(77,182,220,.2); }
-button:active, .btn:active { transform: scale(.98); }
-button:disabled { opacity: .48; cursor: not-allowed; transform: none; box-shadow: none; }
-button.ghost, .btn.ghost, .filebtn {
-  min-height: 34px;
-  padding: 7px 13px;
-  color: #6394aa;
-  background: #eff8fb;
+button:hover, .btn:hover, .filebtn:hover {
+  transform: translateY(-2px);
+}
+button:active, .btn:active, .filebtn:active {
+  transform: scale(.97);
+}
+button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+  transform: none;
   box-shadow: none;
-  font-size: .79rem;
+}
+button.ghost, .btn.ghost, .filebtn {
+  min-height: 0;
+  padding: 12px 17px;
+  color: #6394aa;
+  background: #f0f9fc;
+  box-shadow: none;
+  font-size: 12px;
   font-weight: 700;
 }
-button.ghost:hover, .btn.ghost:hover, .filebtn:hover { background: #e5f5fb; box-shadow: none; }
-.btn.small { min-height: 35px; padding: 8px 15px; font-size: .82rem; margin-left: 6px; }
+button.ghost:hover, .btn.ghost:hover, .filebtn:hover {
+  background: #e8f5fa;
+  box-shadow: none;
+}
+.btn.small {
+  min-height: 0;
+  padding: 12px 17px;
+  font-size: 12px;
+  margin-left: 6px;
+}
 .card .ghost + .ghost { margin-left: 6px; }
 section > button { margin-bottom: 8px; }
 
@@ -136,9 +158,9 @@ a { color: #399ec6; }
 /* 管理画面の上部・タブ */
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 2px 17px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding: 7px; border: 1px solid #e1f1f6; border-radius: 16px; background: rgba(255,255,255,.7); }
-.tab { min-height: 36px; padding: 8px 15px; border-radius: 11px; color: #6d94a7; background: transparent; box-shadow: none; font-size: .82rem; }
-.tab:hover { background: #eff9fc; box-shadow: none; }
-.tab.on { color: #fff; background: linear-gradient(135deg,#73d2f1,#55b8e1); box-shadow: 0 4px 12px rgba(77,182,220,.16); }
+.tab { min-height: 0; padding: 12px 17px; border-radius: 11px; color: #6394aa; background: #f0f9fc; box-shadow: none; font-size: 12px; font-weight: 700; }
+.tab:hover { background: #e8f5fa; box-shadow: none; transform: translateY(-2px); }
+.tab.on { color: #fff; background: linear-gradient(135deg,#73d2f1,#55b8e1); box-shadow: 0 5px 15px rgba(77,182,220,.2); }
 
 /* リスト */
 ul { display: flex; flex-direction: column; gap: 8px; list-style: none; }
