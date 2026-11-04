@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>管理 | 天舞宙</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<noscript><p class="nojs">JavaScriptを有効にしてください。</p></noscript>
+<div class="wrap">
+
+  <div class="card" id="loginCard" hidden>
+    <div class="login-mark">SORAPIYO <span>ADMIN</span></div>
+    <p class="eyebrow">SECURE CONTROL PANEL</p>
+    <h1>おかえりなさい</h1>
+    <p class="sub">管理ページにログインしてください。</p>
+    <form id="passwordLoginForm" class="login-form">
+      <label for="adminUsername">ユーザー名</label>
+      <input id="adminUsername" name="username" value="admin" autocomplete="username" required maxlength="40">
+      <label for="adminPassword">パスワード</label>
+      <input id="adminPassword" name="password" type="password" autocomplete="current-password" required maxlength="256">
+      <button class="primary login-submit" id="passwordLoginButton" type="submit">ログイン <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="login-divider"><span>または</span></div>
+    <a class="btn google-login" id="gbtn" href="#">Googleでログイン</a>
+    <p class="login-foot">認証された管理者のみアクセスできます</p>
+    <p class="sub" id="apiWarn"></p>
+    <div class="status" id="loginStatus" role="status"></div>
+  </div>
+
+  <div class="card" id="pkCard" hidden>
+    <h1>パスキーで認証</h1>
+    <p class="sub">Googleログインは完了しました。続けてパスキーで本人確認してください。</p>
+    <button id="pkBtn" type="button">パスキーで認証する</button>
+    <div class="status" id="pkStatus" role="status"></div>
+  </div>
+
+  <div id="editor" hidden>
+    <div class="topbar">
+      <h1>管理ページ</h1>
+      <button id="logout" class="ghost" type="button">ログアウト</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="hitokoto" type="button">一言</button>
+      <button class="tab" data-tab="rules" type="button">ルール</button>
+      <button class="tab" data-tab="site" type="button">サイト設定</button>
+      <button class="tab" data-tab="pages" type="button">ページ作成</button>
+      <button class="tab" data-tab="passkey" type="button">パスキー</button>
+    </div>
+
+    <!-- 一言 -->
+    <section id="tab-hitokoto">
+      <div class="card">
+        <h2>一言を更新</h2>
+        <div class="field">
+          <textarea id="hk-text" maxlength="120" placeholder="いまの気持ちとか、お知らせとか"></textarea>
+          <div class="row"><span id="hk-current"></span><span id="hk-count">0 / 120</span></div>
+        </div>
+        <button id="hk-save" type="button">更新する</button>
+        <div class="status" id="hk-status" role="status"></div>
+      </div>
+      <div class="card"><h2>いまの表示</h2><div class="preview" id="hk-preview">読み込み中…</div></div>
+      <div class="card"><h2>過去の一言</h2><ul id="hk-history"></ul></div>
+    </section>
+
+    <!-- ルール -->
+    <section id="tab-rules" hidden>
+      <div class="card">
+        <h2>ルールページ <small>sorapiyo.f5.si/rule</small></h2>
+        <div class="field"><label for="r-title">タイトル</label><input id="r-title" maxlength="60"></div>
+        <div class="field"><label for="r-intro">説明文</label><textarea id="r-intro" maxlength="400" class="short"></textarea></div>
+      </div>
+      <div class="card">
+        <h2>種目（カテゴリ）とルール</h2>
+        <p class="note">ルールは1行に1つ書きます。種目が2つ以上あると、ページにタブが出ます。</p>
+        <div id="r-cats"></div>
+        <button id="r-addcat" class="ghost" type="button">＋ 種目を追加</button>
+      </div>
+      <div class="card">
+        <h2>ボタン（リンク）</h2>
+        <p class="note">ルールページの上に並ぶボタンです。URLは https:// か http:// から始めてください。</p>
+        <div id="r-links"></div>
+        <button id="r-addlink" class="ghost" type="button">＋ ボタンを追加</button>
+      </div>
+      <button id="r-save" type="button">ルールを保存</button>
+      <div class="status" id="r-status" role="status"></div>
+    </section>
+
+    <!-- サイト設定 -->
+    <section id="tab-site" hidden>
+      <div class="card">
+        <h2>プロフィール</h2>
+        <div class="grid2">
+          <div class="field"><label for="s-name">名前</label><input id="s-name" maxlength="30"></div>
+          <div class="field"><label for="s-kana">よみ</label><input id="s-kana" maxlength="30"></div>
+          <div class="field"><label for="s-bday">誕生日</label><input id="s-bday" maxlength="30"></div>
+          <div class="field"><label for="s-age">年齢</label><input id="s-age" maxlength="30"></div>
+          <div class="field"><label for="s-oshi">推し</label><input id="s-oshi" maxlength="40"></div>
+          <div class="field"><label for="s-ruleurl">ルールページのURL</label><input id="s-ruleurl" maxlength="300"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>SNSリンク</h2>
+        <div id="s-sns"></div>
+        <button id="s-addsns" class="ghost" type="button">＋ SNSを追加</button>
+      </div>
+      <div class="card">
+        <h2>好きなもの / 嫌いなもの</h2>
+        <div class="field"><label for="s-likes">好きなもの（1行に1つ）</label><textarea id="s-likes" class="short"></textarea></div>
+        <div class="field"><label for="s-dislikes">嫌いなもの（1行に1つ）</label><textarea id="s-dislikes" class="short"></textarea></div>
+      </div>
+      <button id="s-save" type="button">サイト設定を保存</button>
+      <div class="status" id="s-status" role="status"></div>
+    </section>
+
+    <!-- ページ作成（AIで作ったHTMLを公開） -->
+    <section id="tab-pages" hidden>
+      <div class="card">
+        <h2>AIでサイトを作って公開する</h2>
+        <ol class="steps">
+          <li>下の文章をコピーして、<b>Google Gemini</b> に貼り付けます（「作りたいもの」のところだけ書き換えてね）</li>
+          <li>Geminiが出してくれた <b>コード（HTML）を全部コピー</b>します</li>
+          <li>下の「HTMLコード」の欄に貼り付けます</li>
+          <li>URLの名前を決めて、「公開する」を押します</li>
+        </ol>
+        <textarea id="pg-prompt" class="short" readonly></textarea>
+        <button id="pg-copyprompt" class="ghost" type="button">この文章をコピー</button>
+        <span class="status inline" id="pg-copymsg" role="status"></span>
+      </div>
+
+      <div class="card">
+        <h2 id="pg-formtitle">新しいページを公開</h2>
+        <div class="field">
+          <label for="pg-name">URLの名前（英小文字・数字・ハイフン、2〜30文字）</label>
+          <div class="urlrow"><span id="pg-base"></span><input id="pg-name" maxlength="30" placeholder="my-page" autocapitalize="off" autocomplete="off"></div>
+          <p class="note">公開されるURL: <b id="pg-url"></b></p>
+        </div>
+        <div class="field"><label for="pg-title">ページのタイトル（空のままでOK。HTMLの中のタイトルを使います）</label><input id="pg-title" maxlength="60"></div>
+        <div class="field">
+          <label for="pg-html">HTMLコード（Geminiのコードを貼り付け）</label>
+          <textarea id="pg-html" class="code" spellcheck="false" placeholder="&lt;!DOCTYPE html&gt; から始まるコードを貼る"></textarea>
+          <div class="row"><span id="pg-size"></span><span>300KBまで</span></div>
+        </div>
+        <button id="pg-save" type="button">公開する</button>
+        <button id="pg-new" class="ghost" type="button">入力をクリア</button>
+        <a id="pg-open" class="btn small" href="#" target="_blank" rel="noopener noreferrer" hidden>公開したページを開く</a>
+        <div class="status" id="pg-status" role="status"></div>
+        <p class="note">安全のため、公開したページは「外部への通信ができない」「パスワード入力欄は使えない」設定になります。</p>
+      </div>
+
+      <div class="card">
+        <h2>公開中のページ</h2>
+        <ul id="pg-list"></ul>
+      </div>
+    </section>
+
+    <!-- パスキー -->
+    <section id="tab-passkey" hidden>
+      <div class="card">
+        <h2>パスキー</h2>
+        <p class="note">パスキーを1つでも登録すると、次回から「Googleログイン → パスキー認証」が必要になります。未登録のあいだは、Googleログインだけで入れます。</p>
+        <ul id="pkList"></ul>
+        <button id="pkAdd" type="button">このデバイスのパスキーを追加</button>
+        <div class="status" id="pkMsg" role="status"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
