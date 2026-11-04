@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>管理 | 天舞宙</title>
-<link rel="stylesheet" href="admin.css">
+<title>ウンコ</title>
+<link rel="stylesheet" href="admin.css?v=3">
 </head>
 <body>
 <noscript><p class="nojs">JavaScriptを有効にしてください。</p></noscript>
@@ -35,6 +35,7 @@
       <button class="tab on" data-tab="hitokoto" type="button">一言</button>
       <button class="tab" data-tab="rules" type="button">ルール</button>
       <button class="tab" data-tab="site" type="button">サイト設定</button>
+      <button class="tab" data-tab="pages" type="button">ページ作成</button>
       <button class="tab" data-tab="passkey" type="button">パスキー</button>
     </div>
 
@@ -101,6 +102,47 @@
       </div>
       <button id="s-save" type="button">サイト設定を保存</button>
       <div class="status" id="s-status" role="status"></div>
+    </section>
+
+    <!-- ページ作成（AIで作ったHTMLを公開） -->
+    <section id="tab-pages" hidden>
+      <div class="card">
+        <h2>AIでサイトを作って公開する</h2>
+        <ol class="steps">
+          <li>下の文章をコピーして、<b>Google Gemini</b> に貼り付けます（「作りたいもの」のところだけ書き換えてね）</li>
+          <li>Geminiが出してくれた <b>コード（HTML）を全部コピー</b>します</li>
+          <li>下の「HTMLコード」の欄に貼り付けます</li>
+          <li>URLの名前を決めて、「公開する」を押します</li>
+        </ol>
+        <textarea id="pg-prompt" class="short" readonly></textarea>
+        <button id="pg-copyprompt" class="ghost" type="button">この文章をコピー</button>
+        <span class="status inline" id="pg-copymsg" role="status"></span>
+      </div>
+
+      <div class="card">
+        <h2 id="pg-formtitle">新しいページを公開</h2>
+        <div class="field">
+          <label for="pg-name">URLの名前（英小文字・数字・ハイフン、2〜30文字）</label>
+          <div class="urlrow"><span id="pg-base"></span><input id="pg-name" maxlength="30" placeholder="my-page" autocapitalize="off" autocomplete="off"></div>
+          <p class="note">公開されるURL: <b id="pg-url"></b></p>
+        </div>
+        <div class="field"><label for="pg-title">ページのタイトル（空のままでOK。HTMLの中のタイトルを使います）</label><input id="pg-title" maxlength="60"></div>
+        <div class="field">
+          <label for="pg-html">HTMLコード（Geminiのコードを貼り付け）</label>
+          <textarea id="pg-html" class="code" spellcheck="false" placeholder="&lt;!DOCTYPE html&gt; から始まるコードを貼る"></textarea>
+          <div class="row"><span id="pg-size"></span><span>300KBまで</span></div>
+        </div>
+        <button id="pg-save" type="button">公開する</button>
+        <button id="pg-new" class="ghost" type="button">入力をクリア</button>
+        <a id="pg-open" class="btn small" href="#" target="_blank" rel="noopener noreferrer" hidden>公開したページを開く</a>
+        <div class="status" id="pg-status" role="status"></div>
+        <p class="note">安全のため、公開したページは「外部への通信ができない」「パスワード入力欄は使えない」設定になります。</p>
+      </div>
+
+      <div class="card">
+        <h2>公開中のページ</h2>
+        <ul id="pg-list"></ul>
+      </div>
     </section>
 
     <!-- パスキー -->
